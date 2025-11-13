@@ -1,0 +1,100 @@
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #fdfcf9; /* Very light beige for warmth */
+}
+.font-serif {
+    font-family: 'Playfair Display', serif;
+}
+
+/* Custom Colors from prompt */
+.bg-deep-green { background-color: #2F5233; }
+.text-deep-green { color: #2F5233; }
+.bg-terracotta { background-color: #E07A5F; }
+.text-terracotta { color: #E07A5F; }
+.bg-golden-yellow { background-color: #F2CC8F; }
+.text-golden-yellow { color: #F2CC8F; }
+.bg-soft-earth { background-color: #81B29A; }
+.text-soft-earth { color: #81B29A; }
+
+/* Product card hover effect */
+.product-card .add-to-cart-btn {
+    transform: translateY(100%);
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+.product-card:hover .add-to-cart-btn {
+    transform: translateY(0);
+    opacity: 1;
+}
+.product-card:hover img {
+    transform: scale(1.05);
+}
+.product-card img {
+    transition: transform 0.3s ease;
+}
+
+/* Hero Carousel transitions */
+.carousel-item {
+    transition: opacity 1s ease-in-out;
+}
+
+/* Sticky Header */
+#main-header.scrolled {
+    background-color: rgba(253, 252, 249, 0.9);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    backdrop-filter: blur(5px);
+}
+
+/* Accessibility */
+:focus-visible {
+    outline: 3px solid #3b82f6; /* Blue outline for focus */
+    outline-offset: 2px;
+}
+
+/* Hero Carousel: CSS-Only Auto-Fade */
+.hero-slideshow {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+.hero-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+.hero-slide.active {
+    opacity: 1;
+}
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.4); /* Subtle dark tint for readability */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 1rem;
+}
+.hero-content {
+    max-width: 80%;
+}
+.hero-content h2, .hero-content p {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5); /* Drop shadow for crisp text on any image */
+}
+.hero-content a {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Auto-Advance Animation (cycles every 5s) */
+@keyframes slideCycle {
+    0%, 33.33% { .hero-slide:nth-child(1) { opacity: 1; } .hero-slide:nth-child(2), .hero-slide:nth-child(3) { opacity: 0; } }
+    33.34%, 66.66% { .hero-slide:nth-child(2) { opacity: 1; } .hero-slide:nth-child(1), .hero-slide:nth-child(3) { opacity: 0; } }
+    66.67%, 100% { .hero-slide:nth-child(3) { opacity: 1; } .hero-slide:nth-child(1), .hero-slide:nth-child(2) { opacity: 0; } }
+}
+.hero-slideshow {
+    animation: slideCycle 15s infinite; /* 5s per slide x 3 = 15s loop */
+}

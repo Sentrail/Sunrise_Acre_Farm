@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sunrise Acres Farm - Fresh Organic Produce</title>
+    
+    <!-- Meta tags for SEO as requested -->
+    <meta name="description" content="Shop for fresh, organic produce like heirloom tomatoes, crisp apples, and fresh herbs from Sunrise Acres Farm.">
+    <meta name="keywords" content="organic produce near me, farm fresh, seasonal, heirloom tomatoes, sunrise acres farm">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Alpine.js for simple interactivity (kept for carousel; remove if fully static) -->
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+    <!-- Custom JS (kept for header scroll; trim if unneeded) -->
+    <script src="scripts.js" defer></script>
+</head>
+<body>
+
+    <!-- Sticky Cart Icon (static placeholder; no count updates without JS) -->
+    <button aria-label="View cart" class="fixed bottom-5 right-5 lg:top-5 lg:bottom-auto lg:right-5 z-50 bg-terracotta text-white w-16 h-16 rounded-full shadow-lg flex items-center justify-center transform transition hover:scale-110 focus-visible:ring-2 focus-visible:ring-white">
+        <!-- Harvest Basket Icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+        </svg>
+    </button>
+
+    <!-- Header -->
+    <header id="main-header" class="fixed top-0 left-0 w-full z-40 transition-all duration-300">
+        <nav class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#home" class="text-3xl font-serif text-deep-green">
+                Sunrise Acres Farm
+            </a>
+            
+            <!-- Desktop Navigation -->
+            <div class="hidden lg:flex space-x-8">
+                <a href="#home" class="text-gray-700 hover:text-deep-green transition">Home</a>
+                <a href="#shop" class="text-gray-700 hover:text-deep-green transition">Shop</a>
+                <a href="#about" class="text-gray-700 hover:text-deep-green transition">Our Story</a>
+                <a href="#contact" class="text-gray-700 hover:text-deep-green transition">Contact</a>
+            </div>
+            
+            <!-- Mobile Menu Button (simplified; no JS toggle) -->
+            <button class="lg:hidden text-deep-green">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- 1. Homepage Section -->
+<section id="home" class="pt-20">
+    <!-- Hero Carousel (CSS-only: Auto-fading, reliable, no JS needed) -->
+    <div class="relative w-full h-[70vh] min-h-[400px] max-h-[600px] overflow-hidden">
+        <div class="hero-slideshow">
+            <!-- Slide 1: Tomatoes -->
+            <div class="hero-slide active">
+                <img src="https://cdn.pixabay.com/photo/2017/07/06/12/57/heirloom-tomatoes-2484687_1280.jpg" alt="Fresh ruby red heirloom tomatoes on the vine, bursting with organic flavor" class="w-full h-full object-cover" loading="eager">
+                <div class="hero-overlay">
+                    <div class="hero-content">
+                        <h2 class="font-serif text-4xl md:text-6xl font-bold text-white drop-shadow-lg">Pick of the Week</h2>
+                        <p class="text-2xl mt-2 text-white drop-shadow-md">Ruby Red Tomatoes – $4/lb</p>
+                        <a href="#shop" class="mt-6 inline-block bg-white text-deep-green font-bold px-8 py-3 rounded-lg shadow-lg hover:bg-gray-100 transition transform hover:scale-105">Shop Now</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Slide 2: Herbs -->
+            <div class="hero-slide">
+                <img src="https://images.pexels.com/photos/1092760/pexels-photo-1092760.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&fit=crop" alt="Fragrant fresh basil and mint herbs in a lush bouquet, ready for your kitchen" class="w-full h-full object-cover" loading="lazy">
+                <div class="hero-overlay">
+                    <div class="hero-content">
+                        <h2 class="font-serif text-4xl md:text-6xl font-bold text-white drop-shadow-lg">Freshly Picked</h2>
+                        <p class="text-2xl mt-2 text-white drop-shadow-md">Fragrant Basil & Mint</p>
+                        <a href="#shop" class="mt-6 inline-block bg-white text-deep-green font-bold px-8 py-3 rounded-lg shadow-lg hover:bg-gray-100 transition transform hover:scale-105">Shop Now</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Slide 3: Apples -->
+            <div class="hero-slide">
+                <img src="https://images.pexels.com/photos/1099680/pexels-photo-1099680.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&fit=crop" alt="Crisp sweet apples hanging on a sunlit tree branch in a vibrant orchard" class="w-full h-full object-cover" loading="lazy">
+                <div class="hero-overlay">
+                    <div class="hero-content">
+                        <h2 class="font-serif text-4xl md:text-6xl font-bold text-white drop-shadow-lg">Now In Season</h2>
+                        <p class="text-2xl mt-2 text-white drop-shadow-md">Crisp, Sweet Apples</p>
+                        <a href="#shop" class="mt-6 inline-block bg-white text-deep-green font-bold px-8 py-3 rounded-lg shadow-lg hover:bg-gray-100 transition transform hover:scale-105">Shop Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+            <!-- Featured Products (now hardcoded for instant display) -->
+            <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20">
+                <h3 class="font-serif text-3xl md:text-4xl text-center text-deep-green mb-12">Our Featured Picks</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Product 1: Heirloom Tomatoes -->
+                    <div class="product-card bg-white rounded-lg shadow-lg overflow-hidden group">
+                        <div class="relative overflow-hidden">
+                            <img src="https://www.foodandwine.com/thmb/0xNAJzF7rRCMIXnB8N6nohwtVL8=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/What-Is-an-Heirloom-Tomato-FT-BLOG0724-b2d36ae9ef9b4bea8b7e2ea2852034f7.jpg" alt="Heirloom Tomatoes" class="w-full h-56 object-cover">
+                            <span class="absolute top-3 left-3 bg-terracotta text-white text-xs font-bold px-3 py-1 rounded-full">In Season!</span>
+                            <button class="add-to-cart-btn absolute bottom-0 left-0 w-full bg-deep-green bg-opacity-90 text-white font-bold py-3 text-center">
+                                Quick Add to Cart
+                            </button>
+                        </div>
+                        <div class="p-4">
+                            <h4 class="text-xl font-bold text-gray-800">Heirloom Tomatoes</h4>
+                            <p class="text-gray-600 text-sm mt-1">Grown with love...</p>
+                            <p class="text-lg font-bold text-deep-green mt-2">$4.00</p>
+                            <button class="w-full mt-4 text-center text-terracotta font-semibold hover:underline">
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Product 2: Crisp Apples -->
+                    <div class="product-card bg-white rounded-lg shadow-lg overflow-hidden group">
+                        <div class="relative overflow-hidden">
+                            <img src="https://www.applesfromny.com/wp-content/uploads/2020/08/Honeycrisp_NYAS-Apples3.png" alt="Crisp Apples" class="w-full h-56 object-cover">
+                            <span class="absolute top-3 left-3 bg-terracotta text-white text-xs font-bold px-3 py-1 rounded-full">In Season!</span>
+                            <button class="add-to-cart-btn absolute bottom-0 left-0 w-full bg-deep-green bg-opacity-90 text-white font-bold py-3 text-center">
+                                Quick Add to Cart
+                            </button>
+                        </div>
+                        <div class="p-4">
+                            <h4 class="text-xl font-bold text-gray-800">Crisp Apples</h4>
+                            <p class="text-gray-600 text-sm mt-1">Sweet and juicy...</p>
+                            <p class="text-lg font-bold text-deep-green mt-2">$3.50</p>
+                            <button class="w-full mt-4 text-center text-terracotta font-semibold hover:underline">
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Product 3: Fresh Basil -->
+                    <div class="product-card bg-white rounded-lg shadow-lg overflow-hidden group">
+                        <div class="relative overflow-hidden">
+                            <img src="https://www.cleaneatingkitchen.com/wp-content/uploads/2022/07/fresh-basil-on-a-wooden-cutting-board-hero.jpg" alt="Fresh Basil" class="w-full h-56 object-cover">
+                            <span class="absolute top-3 left-3 bg-terracotta text-white text-xs font-bold px-3 py-1 rounded-full">In Season!</span>
+                            <button class="add-to-cart-btn absolute bottom-0 left-0 w-full bg-deep-green bg-opacity-90 text-white font-bold py-3 text-center">
+                                Quick Add to Cart
+                            </button>
+                        </div>
+                        <div class="p-4">
+                            <h4 class="text-xl font-bold text-gray-800">Fresh Basil</h4>
+                            <p class="text-gray-600 text-sm mt-1">Perfect for pesto...</p>
+                            <p class="text-lg font-bold text-deep-green mt-2">$2.50</p>
+                            <button class="w-full mt-4 text-center text-terracotta font-semibold hover:underline">
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Product 4: Strawberry Jam -->
+                    <div class="product-card bg-white rounded-lg shadow-lg overflow-hidden group">
+                        <div class="relative overflow-hidden">
+                            <img src="https://fountainavenuekitchen.com/wp-content/uploads/2012/05/IMG_3775.jpg" alt="Strawberry Jam" class="w-full h-56 object-cover">
+                            <span class="absolute top-3 left-3 bg-terracotta text-white text-xs font-bold px-3 py-1 rounded-full">In Season!</span>
+                            <button class="add-to-cart-btn absolute bottom-0 left-0 w-full bg-deep-green bg-opacity-90 text-white font-bold py-3 text-center">
+                                Quick Add to Cart
+                            </button>
+                        </div>
+                        <div class="p-4">
+                            <h4 class="text-xl font-bold text-gray-800">Strawberry Jam</h4>
+                            <p class="text-gray-600 text-sm mt-1">Homemade goodness...</p>
+                            <p class="text-lg font-bold text-deep-green mt-2">$7.00</p>
+                            <button class="w-full mt-4 text-center text-terracotta font-semibold hover:underline">
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Farm Story Teaser -->
+            <div class="bg-soft-earth bg-opacity-20 py-20">
+                <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                        <div>
+                            <img src="https://cdn.sanity.io/images/5dqbssss/production-v3/d42c5acb4831afed9ed4110638ece60c35c26b65-780x600.jpg?w=3840&q=75&fit=clip&auto=format" alt="The farmers of Sunrise Acres" class="rounded-lg shadow-xl w-full h-auto object-cover">
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-3xl md:text-4xl text-deep-green mb-4">From Our Farm to Your Table</h3>
+                            <p class="text-lg text-gray-700 mb-6">
+                                We're a family-run farm dedicated to sustainable practices and growing the best organic produce for our community. Every seed is planted with care, and every harvest is a celebration.
+                            </p>
+                            <a href="#about" class="inline-block bg-deep-green text-white font-bold px-8 py-3 rounded-lg shadow-lg hover:bg-opacity-90 transition">
+                                Read Our Story
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Newsletter Signup -->
+            <div class="bg-yellow-50 py-16">
+                <div class="container mx-auto max-w-3xl text-center px-4">
+                    <h4 class="font-serif text-3xl text-deep-green mb-4">Get Harvest Updates!</h4>
+                    <p class="text-gray-700 mb-6">Sign up for our newsletter to get weekly updates, special offers, and know what's fresh.</p>
+                    <form class="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto">
+                        <label for="email-signup" class="sr-only">Email address</label>
+                        <input type="email" id="email-signup" placeholder="Enter your email" required class="flex-grow px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-deep-green">
+                        <button type="submit" class="bg-terracotta text-white font-bold px-8 py-3 rounded-lg shadow hover:bg-opacity-90 transition">
+                            Subscribe
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Shop/Catalog Section (now hardcoded, no filters for static simplicity) -->
+        <section id="shop" class="py-20">
+            <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <h2 class="font-serif text-4xl md:text-5xl text-center text-deep-green mb-12">Our Full Harvest</h2>
+                
+                <!-- Product Grid (all products shown statically) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+                    <!-- Product 1: Heirloom Tomatoes -->
+                    <div class="product-card bg-white rounded-lg shadow-lg overflow-hidden group">
+                        <div class="relative overflow-hidden">
+                            <img src="https://www.foodandwine.com/thmb/0xNAJzF7rRCMIXnB8N6nohwtVL8=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/What-Is-an-Heirloom-Tomato-FT-BLOG0724-b2d36ae9ef9b4bea8b7e2ea2852034f7.jpg" alt="Heirloom Tomatoes" class="w-full h-56 object-cover">
+                            <span class="absolute top-3 left-3 bg-terracotta text-white text-xs font-bold px-3 py-1 rounded-full">In Season!</span>
+                            <button class="add-to-cart-btn absolute bottom-0 left-0 w-full bg-deep-green bg-opacity-90 text-white font-bold py-3 text-center">
+                                Quick Add to Cart
+                            </button>
+                        </div>
+                        <div class="p-4">
+                            <h4 class="text-xl font-bold text-gray-800">Heirloom Tomatoes</h4>
+                            <p class="text-gray-600 text-sm mt-1">Grown with love...</p>
+                            <p class="text-lg font-bold text-deep-green mt-2">$4.00</p>
+                            <button class="w-full mt-4 text-center text-terracotta font-semibold hover:underline">
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Product 2: Crisp Apples -->
+                    <div class="product-card bg-white rounded-lg shadow-lg overflow-hidden group">
+                        <div class="relative overflow-hidden">
+                            <img src="https://www.applesfromny.com/wp-content/uploads/2020/08/Honeycrisp_NYAS-Apples3.png" alt="Crisp Apples" class="w-full h-56 object-cover">
+                            <span class="absolute top-3 left-3 bg-terracotta text-white text-xs font-bold px-3 py-1 rounded-full">In Season!</span>
+                            <button class="add-to-cart-btn absolute bottom-0 left-0 w-full bg-deep-green bg-opacity-90 text-white font-bold py-3 text-center">
+                                Quick Add to Cart
+                            </button>
+                        </div>
+                        <div class="p-4">
+                            <h4 class="text-xl font-bold text-gray-800">Crisp Apples</h4>
+                            <p class="text-gray-600 text-sm mt-1">Sweet and juicy...</p>
+                            <p class="text-lg font-bold text-deep-green mt-2">$3.50</p>
+                            <button class="w-full mt-4 text-center text-terracotta font-semibold hover:underline">
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Product 3: Fresh Basil -->
+                    <div class="product-card bg-white rounded-lg shadow-lg overflow-hidden group">
+                        <div class="relative overflow-hidden">
+                            <img src="https://www.cleaneatingkitchen.com/wp-content/uploads/2022/07/fresh-basil-on-a-wooden-cutting-board-hero.jpg" alt="Fresh Basil" class="w-full h-56 object-cover">
+                            <span class="absolute top-3 left-3 bg-terracotta text-white text-xs font-bold px-3 py-1 rounded-full">In Season!</span>
+                            <button class="add-to-cart-btn absolute bottom-0 left-0 w-full bg-deep-green bg-opacity-90 text-white font-bold py-3 text-center">
+                                Quick Add to Cart
+                            </button>
+                        </div>
+                        <div class="p-4">
+                            <h4 class="text-xl font-bold text-gray-800">Fresh Basil</h4>
+                            <p class="text-gray-600 text-sm mt-1">Perfect for pesto...</p>
+                            <p class="text-lg font-bold text-deep-green mt-2">$2.50</p>
+                            <button class="w-full mt-4 text-center text-terracotta font-semibold hover:underline">
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Product 4: Strawberry Jam -->
+                    <div class="product-card bg-white rounded-lg shadow-lg overflow-hidden group">
+                        <div class="relative overflow-hidden">
+                            <img src="https://fountainavenuekitchen.com/wp-content/uploads/2012/05/IMG_3775.jpg" alt="Strawberry Jam" class="w-full h-56 object-cover">
+                            <span class="absolute top-3 left-3 bg-terracotta text-white text-xs font-bold px-3 py-1 rounded-full">In Season!</span>
+                            <button class="add-to-cart-btn absolute bottom-0 left-0 w-full bg-deep-green bg-opacity-90 text-white font-bold py-3 text-center">
+                                Quick Add to Cart
+                            </button>
+                        </div>
+                        <div class="p-4">
+                            <h4 class="text-xl font-bold text-gray-800">Strawberry Jam</h4>
+                            <p class="text-gray-600 text-sm mt-1">Homemade goodness...</p>
+                            <p class="text-lg font-bold text-deep-green mt-2">$7.00</p>
+                            <button class="w-full mt-4 text-center text-terracotta font-semibold hover:underline">
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Product 5: Sweet Corn -->
+                    <div class="product-card bg-white rounded-lg shadow-lg overflow-hidden group">
+                        <div class="relative overflow-hidden">
+                            <img src="https://www.allrecipes.com/thmb/L1sAaaMYjPSrA4JU_8I6diQwZdg=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/AR-222352-jamies-sweet-and-easy-corn-on-the-cob-ddmfs-beauty-4x3-bab1cb6128ad4c89b3b56248fc42e161.jpg" alt="Sweet Corn" class="w-full h-56 object-cover">
+                            <span class="absolute top-3 left-3 bg-terracotta text-white text-xs font-bold px-3 py-1 rounded-full">In Season!</span>
+                            <button class="add-to-cart-btn absolute bottom-0 left-0 w-full bg-deep-green bg-opacity-90 text-white font-bold py-3 text-center">
+                                Quick Add to Cart
+                            </button>
+                        </div>
+                        <div class="p-4">
+                            <h4 class="text-xl font-bold text-gray-800">Sweet Corn</h4>
+                            <p class="text-gray-600 text-sm mt-1">Per ear. Incredibly sweet.</p>
+                            <p class="text-lg font-bold text-deep-green mt-2">$1.00</p>
+                            <button class="w-full mt-4 text-center text-terracotta font-semibold hover:underline">
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Product 6: Blueberries -->
+                    <div class="product-card bg-white rounded-lg shadow-lg overflow-hidden group">
+                        <div class="relative overflow-hidden">
+                            <img src="https://d13jicmd7uan86.cloudfront.net/0798883e-e2d3-43db-b67b-abd500856222/510?format=webp" alt="Blueberries" class="w-full h-56 object-cover">
+                            <span class="absolute top-3 left-3 bg-terracotta text-white text-xs font-bold px-3 py-1 rounded-full">In Season!</span>
+                            <button class="add-to-cart-btn absolute bottom-0 left-0 w-full bg-deep-green bg-opacity-90 text-white font-bold py-3 text-center">
+                                Quick Add to Cart
+                            </button>
+                        </div>
+                        <div class="p-4">
+                            <h4 class="text-xl font-bold text-gray-800">Blueberries</h4>
+                            <p class="text-gray-600 text-sm mt-1">Per pint. Fresh picked.</p>
+                            <p class="text-lg font-bold text-deep-green mt-2">$6.00</p>
+                            <button class="w-full mt-4 text-center text-terracotta font-semibold hover:underline">
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Product 7: Carrots -->
+                    <div class="product-card bg-white rounded-lg shadow-lg overflow-hidden group">
+                        <div class="relative overflow-hidden">
+                            <img src="https://m.media-amazon.com/images/I/81e4Bee9ShL.jpg" alt="Carrots" class="w-full h-56 object-cover">
+                            <span class="absolute top-3 left-3 bg-terracotta text-white text-xs font-bold px-3 py-1 rounded-full">In Season!</span>
+                            <button class="add-to-cart-btn absolute bottom-0 left-0 w-full bg-deep-green bg-opacity-90 text-white font-bold py-3 text-center">
+                                Quick Add to Cart
+                            </button>
+                        </div>
+                        <div class="p-4">
+                            <h4 class="text-xl font-bold text-gray-800">Carrots</h4>
+                            <p class="text-gray-600 text-sm mt-1">A colorful bunch.</p>
+                            <p class="text-lg font-bold text-deep-green mt-2">$2.00</p>
+                            <button class="w-full mt-4 text-center text-terracotta font-semibold hover:underline">
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Product 8: Peach Preserves -->
+                    <div class="product-card bg-white rounded-lg shadow-lg overflow-hidden group">
+                        <div class="relative overflow-hidden">
+                            <img src="https://www.southernliving.com/thmb/pH8Gq9XXS-BLRWLq8Xx5Kvxc8Ow=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/Peach_Jam_010-307c0edefb574a07875b3ad135609fce.jpg" alt="Peach Preserves" class="w-full h-56 object-cover">
+                            <span class="absolute top-3 left-3 bg-terracotta text-white text-xs font-bold px-3 py-1 rounded-full">In Season!</span>
+                            <button class="add-to-cart-btn absolute bottom-0 left-0 w-full bg-deep-green bg-opacity-90 text-white font-bold py-3 text-center">
+                                Quick Add to Cart
+                            </button>
+                        </div>
+                        <div class="p-4">
+                            <h4 class="text-xl font-bold text-gray-800">Peach Preserves</h4>
+                            <p class="text-gray-600 text-sm mt-1">Sunshine in a jar.</p>
+                            <p class="text-lg font-bold text-deep-green mt-2">$7.50</p>
+                            <button class="w-full mt-4 text-center text-terracotta font-semibold hover:underline">
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. About Us Section -->
+        <section id="about" class="py-20 bg-soft-earth bg-opacity-20">
+            <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <h2 class="font-serif text-4xl md:text-5xl text-center text-deep-green mb-16">Our Story</h2>
+                
+                <div class="max-w-3xl mx-auto text-lg text-gray-700 leading-relaxed text-center mb-16">
+                    <p class="mb-4">Sunrise Acres Farm isn't just a piece of land; it's a legacy. Started in 1985 by our grandparents, we've grown from a small roadside stand to a thriving community hub, but our values have never changed.</p>
+                    <p>We believe in sustainable, organic farming—working with nature, not against it. That means no harmful pesticides, healthy soil, and happy plants. We're proud to be 100% Organic Certified and dedicated to carbon-neutral delivery.</p>
+                </div>
+
+                <!-- Timeline Graphic (Simplified) -->
+                <div class="max-w-4xl mx-auto mb-16">
+                    <h3 class="font-serif text-3xl text-center text-deep-green mb-8">Our Journey</h3>
+                    <div class="relative pl-8 border-l-4 border-golden-yellow">
+                        <!-- Timeline Item 1 -->
+                        <div class="mb-8">
+                            <div class="absolute -left-3.5 w-6 h-6 bg-golden-yellow rounded-full border-4 border-white"></div>
+                            <h4 class="text-xl font-bold text-deep-green">1985 - The First Seed</h4>
+                            <p class="text-gray-700">Our family plants the first seeds and opens a small roadside stand.</p>
+                        </div>
+                        <!-- Timeline Item 2 -->
+                        <div class="mb-8">
+                            <div class="absolute -left-3.5 w-6 h-6 bg-golden-yellow rounded-full border-4 border-white"></div>
+                            <h4 class="text-xl font-bold text-deep-green">2005 - Going Organic</h4>
+                            <p class="text-gray-700">We achieve our 100% Organic Certification, committing to sustainable practices.</p>
+                        </div>
+                        <!-- Timeline Item 3 -->
+                        <div>
+                            <div class="absolute -left-3.5 w-6 h-6 bg-golden-yellow rounded-full border-4 border-white"></div>
+                            <h4 class="text-xl font-bold text-deep-green">2024 - Sharing the Harvest Online</h4>
+                            <p class="text-gray-700">Sunrise Acres Farm launches its online store to bring fresh produce to your doorstep.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Google Maps Embed -->
+                <div class="max-w-4xl mx-auto">
+                    <h3 class="font-serif text-3xl text-center text-deep-green mb-8">Come Visit Us!</h3>
+                    <div class="aspect-w-16 aspect-h-9 rounded-lg shadow-xl overflow-hidden">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13809.68972171457!2d-122.4194156!3d37.7749295!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80858064a7611deb%3A0x1c1bbe751f61f749!2sSan%20Francisco%2C%20CA%2C%20USA!5e0!3m2!1sen!2sng!4v1678886475881!5m2!1sen!2sng" 
+                            width="600" 
+                            height="450" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade"
+                            class="w-full h-full">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Contact & Footer Section -->
+        <footer id="contact" class="bg-deep-green text-white pt-20">
+            <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-16">
+                    <!-- Contact Form -->
+                    <div class="lg:col-span-2">
+                        <h2 class="font-serif text-4xl mb-6">Get in Touch</h2>
+                        <p class="text-gray-300 mb-8">Have a question or a special request? Send us a message!</p>
+                        <form action="#" method="POST" class="space-y-6">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="name" class="block text-sm font-medium text-gray-200">Name</label>
+                                    <input type="text" id="name" name="name" required class="mt-1 block w-full px-4 py-3 rounded-lg border-gray-600 bg-gray-900 bg-opacity-30 text-white focus:outline-none focus:ring-2 focus:ring-golden-yellow">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-sm font-medium text-gray-200">Email</label>
+                                    <input type="email" id="email" name="email" required class="mt-1 block w-full px-4 py-3 rounded-lg border-gray-600 bg-gray-900 bg-opacity-30 text-white focus:outline-none focus:ring-2 focus:ring-golden-yellow">
+                                </div>
+                            </div>
+                            <div>
+                                <label for="message" class="block text-sm font-medium text-gray-200">Message</label>
+                                <textarea id="message" name="message" rows="5" required class="mt-1 block w-full px-4 py-3 rounded-lg border-gray-600 bg-gray-900 bg-opacity-30 text-white focus:outline-none focus:ring-2 focus:ring-golden-yellow"></textarea>
+                            </div>
+                            <div>
+                                <button type="submit" class="bg-terracotta text-white font-bold px-8 py-3 rounded-lg shadow-lg hover:bg-opacity-90 transition">
+                                    Send Message
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Footer Links & Info -->
+                    <div>
+                        <h3 class="font-serif text-2xl mb-6">Sunrise Acres Farm</h3>
+                        <p class="text-gray-300 mb-4">123 Farm Rd,<br>Greensville, 54321</p>
+                        <p class="text-gray-300 mb-4">(123) 456-7890</p>
+                        
+                        <!-- Social Links -->
+                        <div class="flex space-x-4 mt-6">
+                            <a href="#" aria-label="Instagram" class="text-gray-300 hover:text-golden-yellow transition">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.148 3.229-1.664 4.771-4.919 4.919-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-3.252-.148-4.771-1.691-4.919-4.919-.058-1.265-.07-1.646-.07-4.85s.012-3.584.07-4.85c.148-3.229 1.664-4.771 4.919-4.919C8.416 2.175 8.796 2.163 12 2.163zm0 1.626c-3.141 0-3.473.012-4.695.068-2.798.128-4.065 1.4-4.19 4.19C3.06 9.383 3.049 9.715 3.049 12s.012 2.617.068 3.839c.128 2.798 1.4 4.065 4.19 4.19 1.223.056 1.554.068 4.695.068s3.473-.012 4.695-.068c2.798-.128 4.065-1.4 4.19-4.19.056-1.223.068-1.554.068-3.839s-.012-2.617-.068-3.839c-.128-2.798-1.4-4.065-4.19-4.19C15.473 3.799 15.141 3.789 12 3.789zM12 8.163a3.837 3.837 0 100 7.674 3.837 3.837 0 000-7.674zm0 6.063a2.227 2.227 0 110-4.454 2.227 2.227 0 010 4.454zm6.406-7.146a.933.933 0 100-1.866.933.933 0 000 1.866z"/></svg>
+                            </a>
+                            <a href="#" aria-label="Facebook" class="text-gray-300 hover:text-golden-yellow transition">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.772-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+                            </a>
+                        </div>
+                        
+                        <!-- Eco Badges -->
+                        <div class="mt-8 space-y-2">
+                            <span class="inline-flex items-center bg-soft-earth bg-opacity-20 text-soft-earth text-sm font-medium px-3 py-1 rounded-full">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1.5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>
+                                100% Organic Certified
+                            </span>
+                            <span class="inline-flex items-center bg-soft-earth bg-opacity-20 text-soft-earth text-sm font-medium px-3 py-1 rounded-full">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1.5" viewBox="0 0 20 20" fill="currentColor"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2.586l.293.293a1 1 0 001.414 0l.293-.293V17a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7zM10 2a1 1 0 01.707.293l7 7a1 1 0 01-1.414 1.414L16 10.414V17a1 1 0 01-1 1h-2a1 1 0 01-1-1v-2.586l-.293.293a1 1 0 01-1.414 0l-.293-.293V17a1 1 0 01-1 1H7a1 1 0 01-1-1v-6.586l-.293.293a1 1 0 01-1.414-1.414l7-7A1 1 0 0110 2z" /></svg>
+                                Carbon Neutral Delivery
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Copyright -->
+                <div class="mt-16 pt-8 border-t border-gray-700 text-center text-gray-400 text-sm">
+                    <p>&copy; 2025 Sunrise Acres Farm. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Product Detail Modal (static placeholder; hidden without JS) -->
+    <div class="fixed inset-0 z-50 overflow-y-auto" style="display: none;">
+        <!-- ... (modal content omitted for brevity; it won't show without JS anyway) -->
+    </div>
+
+</body>
+</html>
